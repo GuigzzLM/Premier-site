@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mon site interactif</title>
+    <style>
+        body {
+            background-color: #1e90ff; /* fond bleu initial */
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            transition: background-color 0.5s; /* animation fluide du fond */
+        }
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+        button {
+            font-size: 18px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            color: #1e90ff;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #87cefa;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Je suis en train d'apprendre à coder</h1>
+    <p id="phrase">Première fonctionnalité</p>
+
+    <button onclick="changerPhrase()">Clique ici pour changer la phrase</button>
+    <button onclick="changerFond()">Changement d'ambiance</button>
+
+    <script>
+        // Changer le texte de la phrase
+        function changerPhrase() {
+            const p = document.getElementById("phrase");
+            if (p.textContent === "Première fonctionnalité") {
+                p.textContent = "Bravo ! Tu as cliqué ! 🚀";
+            } else {
+                p.textContent = "Première fonctionnalité";
+            }
+        }
+
+        // Changer la couleur du fond du site
+        function changerFond() {
+            const couleurs = ["#1e90ff", "#ff6347", "#32cd32", "#ff69b4", "#ffa500"]; // liste de couleurs
+            const body = document.body;
+            // choisir une couleur aléatoire différente de la couleur actuelle
+            let couleurActuelle = body.style.backgroundColor;
+            let nouvelleCouleur;
+            do {
+                nouvelleCouleur = couleurs[Math.floor(Math.random() * couleurs.length)];
+            } while (nouvelleCouleur === couleurActuelle);
+            body.style.backgroundColor = nouvelleCouleur;
+        }
+    </script>
+
+</body>
+</html>
